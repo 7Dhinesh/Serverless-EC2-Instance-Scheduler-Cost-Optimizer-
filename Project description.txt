@@ -1,0 +1,21 @@
+Serverless "EC2 Instance Scheduler" (Cost Optimizer)
+One of the most valuable skills for an AWS professional is cost management. This project shows you can manage high-availability environments like those you worked in at NTT DATA.
+
+The Concept: Use Python and AWS Lambda to automatically start and stop EC2 instances based on a schedule.
+
+What it does:
+
+Automation: Create a Lambda function that identifies EC2 instances with a specific tag (e.g., Environment: Development).
+
+Logic: Use Amazon EventBridge to trigger the function at specific times (e.g., stop instances at 6 PM and start them at 8 AM).
+
+Security: Use IAM Roles to ensure the Lambda function has only the "least-privilege" permissions needed to manage EC2.
+
+Why it's great for you: It demonstrates Infrastructure as Code (IaC) principles and a "DevOps" mindset, proving you can manage operational uptime efficiently.
+
+What to put in your GitHub README for these:
+Architecture Diagram: A simple visual showing how the services (S3 -> Lambda -> DynamoDB) connect.
+
+Problem Statement: Mention your background in healthcare/manufacturing and how you identified this automation to save time or costs.
+
+Deployment Instructions: Clear steps on how someone else can run your Python code in their own AWS account.

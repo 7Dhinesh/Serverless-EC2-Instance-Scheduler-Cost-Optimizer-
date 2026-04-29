@@ -1,0 +1,9 @@
+EC2 "Auto-Stop" Cost Optimizer
+This script scans your AWS account for running EC2 instances with a specific tag (e.g., Env: Dev) and shuts them down. In a real job, you would set this to run at 6:00 PM every night to save money.
+
+How to complete the GitHub Repository:
+The Trigger: Instead of S3, use Amazon EventBridge (CloudWatch Events). You can set a "Cron expression" like 0 18 * * ? * (which means 6:00 PM daily).
+
+The Permissions: Your Lambda function needs an IAM Policy that allows ec2:DescribeInstances and ec2:StopInstances.
+
+The "DevOps" Touch: In your GitHub README.md, explain that this script helps companies reduce their monthly AWS bill by up to 70% on non-production resources.

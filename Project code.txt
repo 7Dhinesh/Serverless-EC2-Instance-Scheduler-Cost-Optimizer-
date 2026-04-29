@@ -1,0 +1,37 @@
+import boto3
+
+# Initialize the EC2 client
+ec2 = boto3.client('ec2', region_name='us-east-1') # Change to your region
+
+def lambda_handler(event, context):
+    # 1. Find all running instances with the tag 'Env: Dev'
+    filters = [
+        {
+            'Name': 'tag:Env',
+            'Values': ['Dev']
+        },
+        {
+            'Name': 'instance-state-name',
+            'Values': ['running']
+        }
+    ]
+    
+    # 2. Get the list of instance IDs
+    instances = ec2.describe_instances(Filters=filters)
+    instance_ids = []
+    
+    for reservation in instances['Reservations']:
+        for instance in reservation['Instances']:
+            instance_ids.append(instance['InstanceId'])
+            
+    # 3. Stop the instances
+    if instance_ids:
+        ec2.stop_instances(InstanceIds=instance_ids)
+        print(f"Successfully stopped instances: {str(instance_ids)}")
+    else:
+        print("No running 'Dev' instances found to stop.")
+
+    return {
+        'statusCode': 200,
+        'body': f"Process complete. Instances stopped: {len(instance_ids)}"
+    }
