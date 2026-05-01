@@ -1,0 +1,3 @@
+Automation — EventBridge fires two cron rules daily (8 AM → start, 6 PM → stop), invoking your Lambda function each time. No servers running idle.
+Logic — the Lambda function (Python + boto3) calls ec2:DescribeInstances filtered by the tag Environment: Development, then either StartInstances or StopInstances depending on the time of day. CloudWatch Logs captures every execution automatically.
+Security — Lambda never uses hardcoded credentials. It assumes an IAM Role with exactly three permissions: Describe, Start, and Stop — nothing else.
